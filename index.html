@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Vector Serpent — Canvas Snake</title>
+<link rel="stylesheet" href="styles.css">
+</head>
+<body>
+<header class="page-header">
+  <div class="page-header__titles">
+    <h1>Vector Serpent</h1>
+    <p class="subtitle">Crisp offline canvas snake — five levels, buffered turns, high scores.</p>
+  </div>
+  <div class="page-header__actions">
+    <label class="field">
+      <span>Level</span>
+      <select id="levelSelect" aria-label="Starting level">
+        <option value="1">1 — Warm-up</option>
+        <option value="2">2 — Corners</option>
+        <option value="3">3 — Frame</option>
+        <option value="4">4 — Cross</option>
+        <option value="5">5 — Maze</option>
+      </select>
+    </label>
+    <button id="soundToggle" class="btn" type="button" aria-pressed="true">Sound: On</button>
+    <button id="newGameBtn" class="btn btn--primary" type="button">New game</button>
+  </div>
+</header>
+
+<main>
+  <section class="hud" aria-label="Game stats">
+    <div class="hud__metric"><span class="hud__label">Score</span><strong id="hudScore" class="hud__value">0</strong></div>
+    <div class="hud__metric"><span class="hud__label">Best</span><strong id="hudBest" class="hud__value">0</strong></div>
+    <div class="hud__metric"><span class="hud__label">Level</span><strong id="hudLevel" class="hud__value">1</strong></div>
+    <div class="hud__metric"><span class="hud__label">Apples to next</span><strong id="hudApples" class="hud__value">5</strong></div>
+  </section>
+
+  <div class="level-progress" aria-hidden="true"><div id="levelProgressFill" class="level-progress__fill"></div></div>
+
+  <section class="board-wrap">
+    <canvas id="board" width="480" height="480" aria-label="Snake game board"></canvas>
+    <div id="banner" class="banner" hidden></div>
+  </section>
+
+  <section class="controls" aria-label="Controls">
+    <div class="dpad" aria-label="On-screen directional pad">
+      <button type="button" data-dir="up" aria-label="Move up">▲</button>
+      <button type="button" data-dir="left" aria-label="Move left">◀</button>
+      <button type="button" data-dir="down" aria-label="Move down">▼</button>
+      <button type="button" data-dir="right" aria-label="Move right">▶</button>
+    </div>
+    <div class="controls__legend">
+      <p><kbd>↑</kbd><kbd>↓</kbd><kbd>←</kbd><kbd>→</kbd> or <kbd>W</kbd><kbd>A</kbd><kbd>S</kbd><kbd>D</kbd> — steer (buffered, two turns max)</p>
+      <p><kbd>Space</kbd> / <kbd>P</kbd> — pause &amp; resume &nbsp;·&nbsp; <kbd>R</kbd> — instant restart</p>
+      <p>Eat 5 apples to clear a level. Walls, grey blocks and your own tail end the run.</p>
+    </div>
+  </section>
+
+  <section class="scores card" aria-label="High scores">
+    <h2>High scores</h2>
+    <p id="sessionStats" class="session-stats">No games yet this session.</p>
+    <table class="scores__table">
+      <thead><tr><th>#</th><th>Score</th><th>Level</th><th>Date</th></tr></thead>
+      <tbody id="scoresBody">
+        <tr><td colspan="4" class="empty">No scores yet — eat an apple and beat the board.</td></tr>
+      </tbody>
+    </table>
+  </section>
+</main>
+
+<script type="module" src="app.js"></script>
+</body>
+</html>
