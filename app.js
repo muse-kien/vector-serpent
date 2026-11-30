@@ -1,11 +1,5 @@
 // vector-serpent — browser UI: canvas renderer, input, loop, sound, scores.
-import {
-  GRID_SIZE,
-  initialState,
-  queueDirection,
-  stepGame,
-  recordHighScore,
-} from './logic.js';
+const { GRID_SIZE, initialState, queueDirection, stepGame, recordHighScore } = window.VectorSerpent;
 
 const SCORES_KEY = 'vector-serpent:high-scores';
 const SOUND_KEY = 'vector-serpent:sound';

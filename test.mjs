@@ -1,17 +1,9 @@
 // vector-serpent — Node test suite (no dependencies).
 // Run: node test.mjs
 import { strict as assert } from 'node:assert';
-import {
-  GRID_SIZE,
-  getLevelConfig,
-  queueDirection,
-  stepGame,
-  spawnFood,
-  recordHighScore,
-  findSpawnLane,
-  initialState,
-  cellKey,
-} from './logic.js';
+import { createRequire } from 'node:module';
+const require = createRequire(import.meta.url);
+const { GRID_SIZE, getLevelConfig, queueDirection, stepGame, spawnFood, recordHighScore, findSpawnLane, initialState, cellKey } = require('./logic.js');
 
 // Deterministic RNG helpers.
 const rngZero = () => 0;

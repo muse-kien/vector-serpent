@@ -1,11 +1,22 @@
+/* vector-serpent — pure logic. Shared by the browser UI (classic script, exposes window.VectorSerpent) and the Node tests (CommonJS require). No dependencies. */
+(function (root, factory) {
+  var api = factory();
+  if (typeof module !== 'undefined' && module.exports) {
+    module.exports = api;
+  } else {
+    root.VectorSerpent = api;
+  }
+})(typeof globalThis !== 'undefined' ? globalThis : this, function () {
+  'use strict';
+
 // vector-serpent — pure game logic (no DOM, no storage).
 // Shared by the browser UI (app.js) and the Node test suite (test.mjs).
 
-export const GRID_SIZE = 24;
-export const APPLES_PER_LEVEL = 5;
-export const MAX_QUEUE = 2;
+const GRID_SIZE = 24;
+const APPLES_PER_LEVEL = 5;
+const MAX_QUEUE = 2;
 
-export const DIRS = {
+const DIRS = {
   up: { x: 0, y: -1 },
   down: { x: 0, y: 1 },
   left: { x: -1, y: 0 },
@@ -63,7 +74,7 @@ function levelObstacles(level) {
 
 const BASE_TICK_MS = { 1: 160, 2: 140, 3: 120, 4: 105, 5: 90 };
 
-export function getLevelConfig(levelNumber) {
+function getLevelConfig(levelNumber) {
   const level = Math.max(1, Math.floor(levelNumber));
   const base = ((level - 1) % 5) + 1;
   const tickMs = level <= 5
@@ -80,7 +91,7 @@ export function getLevelConfig(levelNumber) {
 // Validate a new direction against 180° reversal (relative to the last
 // queued direction, or the current direction when the queue is empty)
 // and cap the queue at MAX_QUEUE. Returns a NEW queue array.
-export function queueDirection(currentDir, queue, nextDir) {
+function queueDirection(currentDir, queue, nextDir) {
   if (!DIRS[nextDir]) return [...queue];
   const last = queue.length > 0 ? queue[queue.length - 1] : currentDir;
   if (OPPOSITE[last] === nextDir) return [...queue];
@@ -89,14 +100,14 @@ export function queueDirection(currentDir, queue, nextDir) {
   return [...queue, nextDir];
 }
 
-export function cellKey(x, y) {
+function cellKey(x, y) {
   return `${x},${y}`;
 }
 
 // Find a guaranteed collision-free spawn lane: the first row (preferring
 // the centre row) with a horizontal run of >= 4 free cells. Returns the
 // snake (head first) moving right, or null if no such lane exists.
-export function findSpawnLane(gridSize, obstacleSet) {
+function findSpawnLane(gridSize, obstacleSet) {
   const rows = [];
   const centre = Math.floor(gridSize / 2);
   for (let i = 0; i < gridSize; i++) rows.push((centre + i) % gridSize);
@@ -123,7 +134,7 @@ export function findSpawnLane(gridSize, obstacleSet) {
   return null;
 }
 
-export function initialState(level = 1, rngFn = Math.random) {
+function initialState(level = 1, rngFn = Math.random) {
   const config = getLevelConfig(level);
   const obstacleSet = new Set(config.obstacles.map((c) => cellKey(c.x, c.y)));
   const snake = findSpawnLane(GRID_SIZE, obstacleSet)
@@ -151,7 +162,7 @@ export function initialState(level = 1, rngFn = Math.random) {
 
 // Deterministically pick a free cell (never on the snake or obstacles).
 // occupiedSet holds "x,y" keys. Returns null only if the board is full.
-export function spawnFood(gridSize, occupiedSet, rngFn = Math.random) {
+function spawnFood(gridSize, occupiedSet, rngFn = Math.random) {
   const free = [];
   for (let y = 0; y < gridSize; y++) {
     for (let x = 0; x < gridSize; x++) {
@@ -163,7 +174,7 @@ export function spawnFood(gridSize, occupiedSet, rngFn = Math.random) {
 }
 
 // One pure tick. Returns a NEW state (the input state is not mutated).
-export function stepGame(state, rngFn = Math.random) {
+function stepGame(state, rngFn = Math.random) {
   if (state.status !== 'playing') return { ...state };
 
   const queue = [...state.queue];
@@ -256,8 +267,11 @@ export function stepGame(state, rngFn = Math.random) {
 
 // Insert { score, level, dateISO } and return the top-5, best first.
 // Ties keep the earlier entry first (stable sort).
-export function recordHighScore(scores, entry) {
+function recordHighScore(scores, entry) {
   const list = [...scores, { ...entry }];
   list.sort((a, b) => b.score - a.score);
   return list.slice(0, 5);
 }
+
+  return { GRID_SIZE, APPLES_PER_LEVEL, MAX_QUEUE, DIRS, getLevelConfig, queueDirection, cellKey, findSpawnLane, initialState, spawnFood, stepGame, recordHighScore };
+});
